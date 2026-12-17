@@ -1,26 +1,264 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-navy: #11112d;
+  --brand-purple: #42115d;
+  --brand-violet: #6b287f;
+  --brand-accent: #8a55a5;
+  --brand-surface: #f7f5fa;
+  --brand-surface-alt: #ece9f3;
+  --brand-white: #ffffff;
+  --brand-ink: #11112d;
+  --brand-ink-muted: #4a4a68;
+  --brand-border: rgba(17, 17, 45, 0.14);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--brand-surface);
+  --color-foreground: var(--brand-ink);
+  --color-navy: #11112d;
+  --color-purple: #42115d;
+  --color-violet: #6b287f;
+  --color-accent: #8a55a5;
+  --color-surface: #f7f5fa;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--brand-surface);
+  color: var(--brand-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Accessible visually hidden utility with focus-within opt-out for skip links */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 2px;
+  background-color: #11112d;
+  color: #ffffff;
+  font-weight: 600;
+  outline: 3px solid #8a55a5;
+  outline-offset: 2px;
+}
+
+:where(a:any-link, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid #6b287f;
+  outline-offset: 2px;
+}
+
+/* Architectural engineering textures */
+.blueprint-canvas {
+  background-color: #f7f5fa;
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 45, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 45, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.industrial-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.diagonal-stripes-dark {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+}
+
+/* Responsive Navigation Bar (Popover on narrow, inline on wide) */
+.site-header.is-measuring * {
+  transition: none !important;
+}
+
+.header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-header .menu-button {
+  anchor-name: --menu-button;
+}
+
+.site-header .site-menu {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.75rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(86dvw, 22rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 6rem);
+  margin-block-start: 0.5rem;
+  overflow: auto;
+  border-radius: 2px;
+  border: 1px solid rgba(17, 17, 45, 0.16);
+  background-color: #ffffff;
+  padding: 0.75rem;
+  box-shadow: 0 24px 48px -12px rgba(17, 17, 45, 0.25);
+}
+
+.site-header .site-menu::backdrop {
+  background: rgba(17, 17, 45, 0.4);
+  backdrop-filter: blur(2px);
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.site-header .site-menu:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .site-menu[popover] {
+    opacity: 0;
+    translate: 0 -6px;
+    transition: opacity 180ms ease, translate 180ms ease, display 180ms ease,
+      overlay 180ms ease;
+    transition-behavior: allow-discrete;
+  }
+
+  .site-header .site-menu:is(:popover-open, .\:popover-open) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .site-header .site-menu:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+}
+
+.site-header.is-wide .menu-button {
+  display: none;
+}
+
+.site-header.is-wide .site-menu {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.125rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  translate: none;
+}
+
+.site-header.is-wide .site-menu::backdrop {
+  display: none;
+}
+
+.site-nav-link[aria-current="page"] {
+  color: #42115d;
+  font-weight: 700;
+}
+
+.site-nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.75rem;
+  inset-block-end: 0.2rem;
+  block-size: 2px;
+  background-color: #6b287f;
+}
+
+@media (forced-colors: active) {
+  .site-nav-link[aria-current="page"] {
+    outline: 2px solid CanvasText;
+  }
+}
+
+/* Native modal <dialog> scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(17, 17, 45, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+/* Post-interaction form validation styling (:user-invalid + fallback) */
+.enquiry-control {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-block-size: 48px;
+}
+
+.enquiry-control:is(:user-invalid, .user-invalid-fallback),
+.enquiry-control[aria-invalid="true"] {
+  border-color: #b91c1c;
+  background-color: #fef2f2;
+}
+
+.enquiry-control:is(:user-valid, .user-valid-fallback) {
+  border-color: #15803d;
 }
